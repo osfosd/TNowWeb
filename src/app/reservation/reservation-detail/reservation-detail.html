@@ -1,0 +1,70 @@
+<h2 mat-dialog-title>Reservation details</h2>
+<mat-dialog-content>
+  <p>Reservation {{ reservationData?.id }}</p>
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Email</mat-label>
+        <input matInput readonly [ngModel]="reservationData?.email">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Country</mat-label>
+        <input matInput readonly [ngModel]="reservationData?.country">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Amount</mat-label>
+        <input matInput readonly [ngModel]="reservationData?.amount">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Status</mat-label>
+        <input matInput readonly [ngModel]="reservationData?.status">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Risk Score</mat-label>
+        <input matInput readonly [ngModel]="reservationData?.riskScore">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Created At</mat-label>
+        <input matInput readonly [ngModel]="reservationData?.createdAt">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 d-flex justify-content-center">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Updated At</mat-label>
+        <input matInput readonly [ngModel]="reservationData?.updatedAt">
+      </mat-form-field>
+    </div>
+  </div>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="onClose()">Close</button>
+</mat-dialog-actions>

@@ -1,0 +1,60 @@
+
+  <div class="row">
+    <div class="col-12 pb-4 d-flex justify-content-center">
+      <span style="font-size: larger">Add reservation</span>
+    </div>
+    <mat-divider/>
+    <div class="col-6 pt-4 d-flex justify-content-end align-items-center">Customer Email</div>
+    <div class="col-6 pt-4">
+      <mat-form-field>
+        <input
+          matInput
+          placeholder="name@example.com"
+          [formControl]="email"
+          required
+        />
+
+        @if (email.getError('email')) {
+          <mat-error style="color: red; font-size: small">{{ "Not a valid email" }}</mat-error>
+        } @else if (email.getError('required')) {
+          <mat-error style="color: red; font-size: small">{{ "You must enter a value" }}</mat-error>
+        }
+
+      </mat-form-field>
+    </div>
+    <div class="col-6 pt-4 d-flex justify-content-end align-items-center">Trip Country</div>
+    <div class="col-6 pt-4">
+      <mat-form-field>
+        <input
+          matInput
+          [formControl]="country"
+          required
+        />
+        @if (country.getError('required')) {
+          <mat-error style="color: red; font-size: small">{{ "You must enter a value" }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
+    <div class="col-6 pt-4 d-flex justify-content-end align-items-center">Amount</div>
+    <div class="col-6 pt-4">
+      <mat-form-field floatLabel="always">
+        <input
+          matInput
+          type="number"
+          placeholder="0"
+          [formControl]="amount"
+          (change)="checkValue()"
+        />
+        <span matTextPrefix>$&nbsp;</span>
+        <span matTextSuffix>.00</span>
+
+      </mat-form-field>
+    </div>
+    <mat-divider/>
+    <div class="col-12 pt-4 d-flex justify-content-center align-items-center">
+      <button matButton="elevated" class="mx-4" (click)="resetAll()">Cancel</button>
+      <button matButton="filled" class="mx-4" (click)="addReservation()">Create</button>
+    </div>
+  </div>
+
+
